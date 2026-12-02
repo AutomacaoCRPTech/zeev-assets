@@ -2989,7 +2989,8 @@
 
   function relInstr(desc) {
     var det = el('details', 'crp-rel-instr');
-    det.appendChild(el('summary', 'crp-rel-instr-sum', 'Ver instruções'));
+    det.open = true;
+    det.appendChild(el('summary', 'crp-rel-instr-sum', 'Ver detalhes'));
     det.appendChild(el('div', 'crp-rel-instr-text', desc));
     return det;
   }
