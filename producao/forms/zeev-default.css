@@ -4528,13 +4528,50 @@
   line-height: 1.5;
   white-space: nowrap;
 }
-/* O nome já é o link do arquivo; o botão separado de baixar sai deste campo. */
+/* Botão de baixar do arquivo anexado (o nome continua abrindo o preview). */
 #containerRequest.crp-proto.crp-workspace .crp-action-content td.crp-file-field .containerFormFileLink > a[donwload]:not(.small),
-#containerRequest.crp-proto.crp-workspace .crp-action-content td.crp-file-field .containerFormFileLink > a[download]:not(.small) { display: none !important; }
+#containerRequest.crp-proto.crp-workspace .crp-action-content td.crp-file-field .containerFormFileLink > a[download]:not(.small) {
+  order: 3;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  margin: 0 0 0 4px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--p-navy) !important;
+  font-size: 0 !important;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+#containerRequest.crp-proto.crp-workspace .crp-action-content td.crp-file-field .containerFormFileLink > a[donwload]:not(.small) > *,
+#containerRequest.crp-proto.crp-workspace .crp-action-content td.crp-file-field .containerFormFileLink > a[download]:not(.small) > * { display: none !important; }
+#containerRequest.crp-proto.crp-workspace .crp-action-content td.crp-file-field .containerFormFileLink > a[donwload]:not(.small)::before,
+#containerRequest.crp-proto.crp-workspace .crp-action-content td.crp-file-field .containerFormFileLink > a[download]:not(.small)::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: currentColor !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12'/%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3Cpath d='M5 21h14'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12'/%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3Cpath d='M5 21h14'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#containerRequest.crp-proto.crp-workspace .crp-action-content td.crp-file-field .containerFormFileLink > a[donwload]:not(.small):hover,
+#containerRequest.crp-proto.crp-workspace .crp-action-content td.crp-file-field .containerFormFileLink > a[download]:not(.small):hover { background: var(--p-light) !important; }
+#containerRequest.crp-proto.crp-workspace .crp-action-content td.crp-file-field .containerFormFileLink > a[donwload]:not(.small):focus-visible,
+#containerRequest.crp-proto.crp-workspace .crp-action-content td.crp-file-field .containerFormFileLink > a[download]:not(.small):focus-visible {
+  outline: 3px solid rgba(31, 63, 142, .2);
+  outline-offset: 1px;
+}
 /* X de remoção nativo (dentro ou fora do .containerFormFileLink). */
 #containerRequest.crp-proto.crp-workspace .crp-action-content td.crp-file-field a[onclick*="fileUpload.delete"],
 #containerRequest.crp-proto.crp-workspace .crp-action-content td.crp-file-field a[onclick*="files.delete"] {
-  order: 3;
+  order: 4;
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
